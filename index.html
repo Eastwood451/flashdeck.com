@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pædagogisk Psykologi • Flashdeck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Interaktivt Flashdeck over klassiske pædagogiske teorier og psykologer.">
+</head>
+
+<body class="dark-theme">
+
+  <div class="background-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-left">
+        <div class="deck-switcher-container">
+          <select id="deckSwitcher" class="deck-select">
+            <option value="psykologi">Pædagogisk Psykologi.</option>
+            <option value="paedagogik">Pædagogik.</option>
+          </select>
+        </div>
+        <p class="subtitle" id="deckSubtitle">61 Teoretikere, deres spørgsmål og stiltiende antagelser.</p>
+
+        <nav class="filter-menu">
+          <button class="filter-btn active" data-filter="all">Alle (<span id="countAll">61</span>)</button>
+          <button class="filter-btn" data-filter="learning">Mangler at lære (<span
+              id="countLearning">61</span>)</button>
+          <button class="filter-btn" data-filter="learned">Lært (<span id="countLearned">0</span>)</button>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="view-switcher" aria-label="Skift visning">
+          <button id="cardsViewBtn" class="view-btn active" type="button">Kort</button>
+          <button id="overviewViewBtn" class="view-btn" type="button">Overblik</button>
+        </div>
+        <button id="themeToggle" class="icon-btn theme-toggle" aria-label="Toggle Dark/Light Mode">
+          <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="feather feather-moon">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="sunIcon" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" class="feather feather-sun">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="deck-container">
+      <div class="scene" id="flashcardScene">
+        <div class="card" id="flashcard">
+          <div class="card__face card__face--front">
+            <div class="front-content" style="display: flex; width: 100%; height: 100%;">
+              <div class="portrait-wrapper">
+                <div class="loading-spinner" id="imageLoader"></div>
+                <img src="" alt="Portrait" id="cardPortrait" class="portrait-img">
+                <div class="image-overlay-gradient"></div>
+              </div>
+
+              <div class="intro-info">
+                <div class="years-pill" id="cardYears"></div>
+                <div class="discipline-badge" id="cardDiscipline"></div>
+
+                <h2 class="name-title" id="cardName"></h2>
+                <h3 class="concept-subtitle" id="cardConcept"></h3>
+
+                <div class="model-info" id="cardModelContainer">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="model-icon">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                  <span><strong>Model/Visualisering:</strong> <span id="cardModel"></span></span>
+                </div>
+
+                <div class="motto-quote" id="cardMottoContainer">
+                  <span class="quote-mark">"</span>
+                  <span id="cardMotto"></span>
+                  <span class="quote-mark">"</span>
+                </div>
+
+                <button class="comic-link-btn" id="comicLinkBtn" type="button">
+                  <span class="comic-link-icon">▦</span>
+                  <span>Åbn én-sides tegneserie</span>
+                </button>
+
+                <div class="action-hint">
+                  <span>Klik for at vende kortet</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <polyline points="1 20 1 14 7 14"></polyline>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card__face card__face--back">
+            <div class="back-content-scroll">
+              <div class="flashcard-section logic-block">
+                <div class="section-label">01 // Kontekst</div>
+                <div class="section-text" id="cardContext"></div>
+              </div>
+
+              <div class="flashcard-section logic-block">
+                <div class="section-label accent-color">02 // Det implicitte spørgsmål</div>
+                <div class="section-text question-text" id="cardQuestion"></div>
+              </div>
+
+              <div class="flashcard-section logic-block">
+                <div class="section-label highlight-color">03 // Teoretikerens svar (Postulat)</div>
+                <div class="section-text answer-text" id="cardAnswer"></div>
+              </div>
+
+              <div class="flashcard-section logic-block tacit-block">
+                <div class="section-label">04 // Tacit Assumptions (Taget for givet)</div>
+                <div class="section-text tacit-text" id="cardTacit"></div>
+              </div>
+
+              <div class="flashcard-section logic-block ifthen-block">
+                <div class="section-label accent-color">05 // Hvis/Så Handleregel</div>
+                <div class="section-text ifthen-text" id="cardIfThen"></div>
+              </div>
+
+              <div class="flashcard-section logic-block roleplay-block">
+                <div class="section-label highlight-color">06 // Replikken (Kritik vs. Mig)</div>
+                <div class="section-text roleplay-text" id="cardRoleplay"></div>
+              </div>
+            </div>
+
+            <div class="back-actions">
+              <button class="mark-learned-btn" id="markLearnedBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="check-icon">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Marker som lært</span>
+              </button>
+              <button class="flip-back-btn" id="flipBackBtn">
+                Vend tilbage
+              </button>
+              <button class="flip-back-btn comic-back-link" id="comicBackLinkBtn" type="button">
+                Tegneserie
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="deck-controls">
+        <button class="nav-btn prev-btn" id="prevBtn" aria-label="Forrige kort">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+
+        <div class="progress-container">
+          <div class="progress-bar-bg">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-text" id="progressText"></span>
+        </div>
+
+        <button class="nav-btn next-btn" id="nextBtn" aria-label="Næste kort">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </nav>
+
+      <section class="overview-panel" id="overviewPanel" aria-label="Pensumoverblik">
+        <div class="overview-topbar">
+          <div>
+            <h2 class="overview-title">Pensumoverblik</h2>
+            <p class="overview-subtitle" id="overviewSubtitle">Se teoretikerne som relationer, grupper og historisk udvikling.</p>
+          </div>
+          <div class="overview-tabs" role="tablist" aria-label="Visualiseringer">
+            <button class="overview-tab active" data-overview="mindmap" type="button">Mindmap</button>
+            <button class="overview-tab" data-overview="clusters" type="button">Klynger</button>
+            <button class="overview-tab" data-overview="timeline" type="button">Tidslinje</button>
+            <button class="overview-tab" data-overview="matrix" type="button">Matrix</button>
+          </div>
+        </div>
+        <div class="overview-content" id="overviewContent"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="comic-modal" id="comicModal" aria-hidden="true">
+    <div class="comic-modal__backdrop" data-comic-close></div>
+    <section class="comic-modal__sheet" role="dialog" aria-modal="true" aria-labelledby="comicTitle">
+      <div class="comic-modal__topbar">
+        <div>
+          <div class="comic-eyebrow">Én-sides tegneserie</div>
+          <h2 id="comicTitle">Tegneserie</h2>
+        </div>
+        <div class="comic-modal__actions">
+          <button class="comic-print-btn comic-mode-btn active" id="comicSvgModeBtn" type="button">SVG</button>
+          <button class="comic-print-btn comic-mode-btn" id="comicRasterModeBtn" type="button">Raster</button>
+          <button class="comic-print-btn" id="comicPrintBtn" type="button">Print</button>
+          <button class="comic-close-btn" type="button" data-comic-close aria-label="Luk tegneserie">×</button>
+        </div>
+      </div>
+      <div class="comic-page" id="comicPage"></div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="dataPart2.js"></script>
+  <script src="dataPart3.js"></script>
+  <script src="dataPart4.js"></script>
+  <script src="dataPart5.js"></script>
+  <script src="dataPaedagogik.js"></script>
+  <script src="comicRasterManifest.js"></script>
+  <script>
+    // Combine all arrays for the default deck
+    window.theorists_psykologi = [
+      ...theorists,
+      ...theorists_part2,
+      ...theorists_part3,
+      ...theorists_part4,
+      ...theorists_part5
+    ];
+    window.theorists_paedagogik = theorists_paedagogik;
+
+    // Default active deck
+    window.theorists = window.theorists_psykologi;
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>
